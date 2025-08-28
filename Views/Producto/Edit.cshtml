@@ -1,0 +1,196 @@
+﻿@model SistemaDistribuidora.Models.Producto
+
+@{
+    ViewData["Title"] = "Editar Producto";
+    var tiposProducto = ViewBag.TiposProducto as List<SistemaDistribuidora.Models.TipoProducto>;
+    var proveedores = ViewBag.Proveedores as List<SistemaDistribuidora.Models.Proveedor>;
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0"><i class="bi bi-pencil"></i> Editar Producto</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" id="productForm">
+                    <input type="hidden" asp-for="ProductoId" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Clave" class="form-label"></label>
+                            <input asp-for="Clave" class="form-control" />
+                            <span asp-validation-for="Clave" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Nombre" class="form-label"></label>
+                            <input asp-for="Nombre" class="form-control" />
+                            <span asp-validation-for="Nombre" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="TipoProductoId" class="form-label">Tipo de Producto</label>
+                            <select asp-for="TipoProductoId" class="form-select" asp-items="@(new SelectList(tiposProducto, "TipoProductoId", "Nombre"))">
+                                <option value="">-- Seleccionar Tipo --</option>
+                            </select>
+                            <span asp-validation-for="TipoProductoId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Precio" class="form-label"></label>
+                            <input asp-for="Precio" class="form-control" type="number" step="0.01" />
+                            <span asp-validation-for="Precio" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="EsActivo" class="form-check-input" />
+                            <label asp-for="EsActivo" class="form-check-label"></label>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-check-circle"></i> Actualizar
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Volver
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de Proveedores -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-truck"></i> Proveedores</h5>
+            </div>
+            <div class="card-body">
+                <!-- Lista de Proveedores -->
+                <div id="proveedoresList" class="mb-3">
+                    @foreach (var proveedor in Model.Proveedores)
+                    {
+                        <div class="card mb-2" id="proveedor-@proveedor.ProductoProveedorId">
+                            <div class="card-body py-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">@proveedor.ProveedorNombre</h6>
+                                        <small class="text-muted">Clave: @proveedor.ClaveProveedor</small><br>
+                                        <small class="text-muted">Costo: @proveedor.Costo.ToString("C2", new System.Globalization.CultureInfo("es-MX"))</small>
+                                    </div>
+                                    <button type="button" class="btn btn-danger btn-sm"
+                                            onclick="eliminarProveedor(@proveedor.ProductoProveedorId)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Botón para agregar proveedor -->
+                <button type="button" class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#agregarProveedorModal">
+                    <i class="bi bi-plus-circle"></i> Agregar Proveedor
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para Agregar Proveedor -->
+<div class="modal fade" id="agregarProveedorModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Proveedor</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="proveedorForm">
+                    <input type="hidden" id="productoId" value="@Model.ProductoId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Proveedor</label>
+                        <select id="proveedorSelect" class="form-select" required>
+                            <option value="">-- Seleccionar Proveedor --</option>
+                            @foreach (var prov in proveedores)
+                            {
+                                <option value="@prov.ProveedorId">@prov.Nombre</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Clave del Proveedor</label>
+                        <input type="text" id="claveProveedor" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Costo</label>
+                        <input type="number" id="costoProveedor" class="form-control" step="0.01" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="agregarProveedor()">Agregar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function agregarProveedor() {
+            const productoId = $('#productoId').val();
+            const proveedorId = $('#proveedorSelect').val();
+            const claveProveedor = $('#claveProveedor').val();
+            const costo = $('#costoProveedor').val();
+
+            if (!proveedorId || !claveProveedor || !costo) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+
+            $.post('@Url.Action("AgregarProveedor", "Producto")', {
+                productoId: productoId,
+                proveedorId: proveedorId,
+                claveProveedor: claveProveedor,
+                costo: costo
+            }, function(response) {
+                if (response.success) {
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            }).fail(function() {
+                alert('Error al agregar el proveedor');
+            });
+        }
+
+        function eliminarProveedor(proveedorId) {
+            if (confirm('¿Está seguro de eliminar este proveedor?')) {
+                $.post('@Url.Action("EliminarProveedor", "Producto")', {
+                    productoProveedorId: proveedorId
+                }, function(response) {
+                    if (response.success) {
+                        $('#proveedor-' + proveedorId).remove();
+                    } else {
+                        alert(response.message);
+                    }
+                }).fail(function() {
+                    alert('Error al eliminar el proveedor');
+                });
+            }
+        }
+    </script>
+}

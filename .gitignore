@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# Node.js (por si usas npm para frontend)
+node_modules/
+npm-debug.log
+
+# IIS publicación
+publish/
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Logs
+*.log
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
