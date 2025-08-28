@@ -1,21 +1,21 @@
-# ?? Sistema Distribuidora - Gesti髇 de Productos y Proveedores
+# 馃洅 Sistema Distribuidora - Gesti贸n de Productos y Proveedores
 
-Sistema web desarrollado en ASP.NET Core 6.0 para la gesti髇 integral de productos, proveedores y tipos de producto.
+Sistema web desarrollado en ASP.NET Core 6.0 para la gesti贸n integral de productos, proveedores y tipos de producto.
 
-## ?? Caracter韘ticas
+## 馃殌 Caracter铆sticas
 - CRUD de productos
-- Gesti髇 de proveedores
+- Gesti贸n de proveedores
 - API REST con Swagger
 - Interfaz responsive con Bootstrap 5
 - Base de datos SQL Server
 
-## ?? Tecnolog韆s
+## 馃洜 Tecnolog铆as
 - ASP.NET Core 6.0 (C#)
 - Bootstrap 5
 - SQL Server
 - Swagger/OpenAPI
 
-## Instalaci髇
+## Instalaci贸n
 1. Clona el repositorio
 2. Configura `appsettings.json` con tu base de datos
 3. Ejecuta `dotnet run`
